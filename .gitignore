@@ -179,3 +179,13 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# Input/Output folders
+data/
+results/
+input/
+output/
+
+# Temporary/Test folders
+temp/
+test/
