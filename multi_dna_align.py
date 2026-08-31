@@ -146,7 +146,7 @@ def write_table(blocks, out_file, max_print=100):
     print(f"Full table saved to {out_file}")
 
 
-def plot_dotplot(blocks, ref_len, query_len, out_file, window_size=2000):
+def plot_dotplot(blocks, ref_len:int, query_len:int, out_file, window_size=2000):
     """Dot-plot with windowed identity."""
     n_ref_windows = int(np.ceil(ref_len / window_size))
     n_qry_windows = int(np.ceil(query_len / window_size))
@@ -164,7 +164,7 @@ def plot_dotplot(blocks, ref_len, query_len, out_file, window_size=2000):
     cmap = plt.cm.YlOrRd
     cmap.set_bad('lightgray')
     im = ax.imshow(matrix, origin='lower', aspect='auto',
-                   extent=[0, ref_len, 0, query_len], cmap=cmap, vmin=0, vmax=1)
+                   extent=(0, ref_len, 0, query_len), cmap=cmap, vmin=0, vmax=1)
     plt.colorbar(im, ax=ax, label='Identity')
     ax.set_xlabel('Reference position (bp)')
     ax.set_ylabel('Query position (bp)')
@@ -175,7 +175,7 @@ def plot_dotplot(blocks, ref_len, query_len, out_file, window_size=2000):
     print(f"Dot-plot saved to {out_file}")
 
 
-def plot_ribbon_ideogram(blocks, ref_name, ref_len, query_name, query_len, out_file):
+def plot_ribbon_ideogram(blocks, ref_name, ref_len:int, query_name, query_len:int, out_file):
     """Ideogram with ribbons, alpha scaled by identity."""
     fig, ax = plt.subplots(figsize=(min(20, max(8, ref_len/500)), 4))
     ax.plot([1, ref_len], [1, 1], color='blue', linewidth=3, label=ref_name)
@@ -201,7 +201,7 @@ def plot_ribbon_ideogram(blocks, ref_name, ref_len, query_name, query_len, out_f
     print(f"Ideogram saved to {out_file}")
 
 
-def plot_identity_coverage(blocks, ref_len, out_file, window_size=4000, step=2000):
+def plot_identity_coverage(blocks, ref_len:int, out_file, window_size=4000, step=2000):
     """Sliding-window identity plot mapped to reference."""
     base_identity = np.zeros(ref_len + 1)
     base_covered = np.zeros(ref_len + 1, dtype=bool)
